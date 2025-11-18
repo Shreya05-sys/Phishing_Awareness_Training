@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phishing Awareness Training — Interactive Module</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass:rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#061022 0%,#071a2a 100%);color:#e6eef6}
+    .container{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:inherit;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#8b5cf6);color:#021019}
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+    .section{min-height:320px}
+    .slide{display:none}
+    .slide.active{display:block}
+
+    .example{background:linear-gradient(180deg,#041227, #07162b);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+    pre{white-space:pre-wrap;word-break:break-word;margin:0;font-family:monospace;background:transparent}
+
+    .tips{display:flex;flex-direction:column;gap:8px}
+    .tip{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+    .quiz-question{margin-bottom:12px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .option.selected{outline:2px solid rgba(6,182,212,0.2);}
+    .feedback{margin-top:8px;color:var(--muted)}
+
+    footer{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+    .small{font-size:13px;color:var(--muted)}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}.logo{width:48px;height:48px}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">PA</div>
+      <div>
+        <h1>Phishing Awareness Training — Interactive Module</h1>
+        <p class="lead">Learn to spot phishing emails and fake websites, understand social engineering, and practice with quick quizzes.</p>
+      </div>
+    </header>
+
+    <nav>
+      <button class="btn" data-target="intro">Introduction</button>
+      <button class="btn" data-target="redflags">Red Flags</button>
+      <button class="btn" data-target="examples">Examples</button>
+      <button class="btn" data-target="bestpractices">Best Practices</button>
+      <button class="btn" data-target="quiz">Interactive Quiz</button>
+      <button class="btn primary" id="printBtn">Printable / Save</button>
+    </nav>
+
+    <div class="grid">
+      <main class="section card">
+        <div id="intro" class="slide active">
+          <h2>What is Phishing?</h2>
+          <p>Phishing is a type of social engineering attack where attackers trick people into revealing sensitive information (passwords, credit card numbers) or installing malware by impersonating trustworthy entities.</p>
+          <p>Common phishing channels: email, SMS (smishing), voice calls (vishing), social media & fake websites.</p>
+        </div>
+
+        <div id="redflags" class="slide">
+          <h2>Common Red Flags</h2>
+          <ul>
+            <li>Unexpected urgent requests or threats ("Your account will be closed")</li>
+            <li>Generic greetings ("Dear customer") instead of your name</li>
+            <li>Suspicious sender address (tiny differences or wrong domain)</li>
+            <li>Links that don't match visible text or domain</li>
+            <li>Attachments you didn't expect, especially .exe, .scr, .zip</li>
+            <li>Requests for credentials or one-time codes via email or chat</li>
+            <li>Spelling/grammar mistakes, odd formatting</li>
+            <li>Too-good-to-be-true offers or fake invoices</li>
+          </ul>
+        </div>
+
+        <div id="examples" class="slide">
+          <h2>Real-World Examples</h2>
+          <div style="display:flex;gap:8px;flex-direction:column">
+            <div class="example">
+              <strong>Example 1 — Bank alert</strong>
+              <pre>From: notifications@secure-bank.com
+Subject: Urgent: Verify your account
+Body: Dear Customer, we noticed suspicious activity. Click https://securebank-login.verify.example.com to verify now.</pre>
+              <p class="feedback">Why suspicious: mismatched URL, odd subdomain, generic greeting, pressure to act fast.</p>
+            </div>
+
+            <div class="example">
+              <strong>Example 2 — Package delivery</strong>
+              <pre>From: courier@parcel-deliver.com
+Subject: Your package could not be delivered
+Body: We couldn't deliver. Pay re-delivery fee: <a href="#">http://parcel-pay.example.com</a></pre>
+              <p class="feedback">Why suspicious: unexpected charge, unknown sender, shortened/redirect link.</p>
+            </div>
+
+            <div class="example">
+              <strong>Example 3 — Fake HR message</strong>
+              <pre>From: hr@yourcompany.com
+Subject: Required: Update payroll details
+Body: Click here to enter payroll portal and re-enter your bank details (attachment: payroll_update.html)</pre>
+              <p class="feedback">Why suspicious: unusual attachment type, request for bank info via email, verify with HR directly.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="bestpractices" class="slide">
+          <h2>Best Practices</h2>
+          <div class="tips">
+            <div class="tip"><strong>Verify the sender:</strong> Hover links, check the email's full address and domain.</div>
+            <div class="tip"><strong>Don't click suspicious links:</strong> Type the company URL yourself or use official apps.
+            </div>
+            <div class="tip"><strong>Use MFA:</strong> Multi-factor authentication reduces damage if credentials leak.</div>
+            <div class="tip"><strong>Check with colleague/HR:</strong> If message asks for money or credentials, verify using a different channel.</div>
+            <div class="tip"><strong>Keep software updated:</strong> Patches block many malware delivery methods.</div>
+            <div class="tip"><strong>Report phishing:</strong> Use your company's reporting process or forward to report@domain (example).</div>
+          </div>
+        </div>
+
+        <div id="quiz" class="slide">
+          <h2>Interactive Quiz</h2>
+          <p class="small">Try these 5 questions. Click Submit to see correct answers and explanations.</p>
+
+          <div id="quizArea"></div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" id="submitQuiz">Submit</button>
+            <button class="btn" id="resetQuiz">Reset</button>
+            <div style="flex:1"></div>
+            <div id="quizResult" class="small"></div>
+          </div>
+        </div>
+
+      </main>
+
+      <aside class="card">
+        <h3>Quick Checklist</h3>
+        <ol>
+          <li>Is the sender familiar?</li>
+          <li>Is the message urgent or threatening?</li>
+          <li>Does the link domain match the company?</li>
+          <li>Is an unexpected attachment present?</li>
+          <li>Do you verify via official channels?</li>
+        </ol>
+
+        <hr />
+        <h3>Short Tips</h3>
+        <div class="tips">
+          <div class="tip">Never enter passwords on pages opened from email links.</div>
+          <div class="tip">Use unique passwords and a password manager.</div>
+          <div class="tip">Enable MFA everywhere possible.</div>
+          <div class="tip">If unsure, call the company using number from their official site.</div>
+        </div>
+
+        <hr />
+        <h3>Resources</h3>
+        <p class="small">Save or print this module for offline training. Use it in a workshop or share with your team.</p>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">© Phishing Awareness — Training Module</div>
+      <div>
+        <button class="btn" id="downloadBtn">Download HTML</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    document.querySelectorAll('nav .btn').forEach(b=>b.addEventListener('click',e=>{
+      const t=b.dataset.target; if(!t) return; showSlide(t);
+    }));
+    function showSlide(id){slides.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});} 
+
+    document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+    const quizData = [
+      {
+        q:"You receive an email from 'it-support@yourcompany.co' asking to reset your password via a link. The visible link reads 'https://intranet.yourcompany.com/reset'. What should you do?",
+        options:[
+          'Click link and reset immediately',
+          'Forward email to IT helpdesk (don\'t click) and verify',
+          'Reply with your password so IT can reset it',
+          'Ignore and delete without telling anyone'
+        ],
+        correct:1,
+        explain:'Hover the link to check domain, and report/verify with IT using official channel. Never share passwords.'
+      },
+      {
+        q:'An email from your bank says \"We detected fraud, verify now\" and asks you to enter OTP on the page linked. The email addressed you as "Dear Customer". What is a safe action?',
+        options:['Enter OTP quickly','Call bank using number from website and report the email','Reply to email asking for more details','Click link and log in'],
+        correct:1,
+        explain:'Banks rarely ask for OTP via email. Verify using official phone number/website.'
+      },
+      {
+        q:'You get an invoice attachment from a vendor you sometimes work with but the amount looks wrong. The attachment is invoice.exe. Best response?',
+        options:['Open to check details','Run it in an isolated VM','Contact vendor to confirm and do not open the attachment','Ignore it'],
+        correct:2,
+        explain:'Executable attachments are dangerous — confirm with vendor using known contact.'
+      },
+      {
+        q:'Which of the following is the strongest protection against account takeover?',
+        options:['Reusing a strong password on multiple sites','Two-factor authentication with hardware token','Only using email for recovery','Using short memorable passwords'],
+        correct:1,
+        explain:'Hardware-backed MFA (or strong MFA) significantly raises security.'
+      },
+      {
+        q:'A message on social media promises a large reward if you click and fill a form that requires bank details. What is likely true?',
+        options:['It\'s legitimate','It\'s probably a scam; don\'t provide details','This is a phishing simulation and safe to try','You will get a tax break'],
+        correct:1,
+        explain:'Offers that ask for sensitive info and look too good to be true are scams.'
+      }
+    ];
+
+    function buildQuiz(){
+      const area = document.getElementById('quizArea'); area.innerHTML='';
+      quizData.forEach((item,idx)=>{
+        const div = document.createElement('div'); div.className='quiz-question';
+        div.innerHTML = `<div><strong>Q${idx+1}.</strong> ${item.q}</div>`;
+        const opts = document.createElement('div'); opts.className='options';
+        item.options.forEach((o,i)=>{
+          const opt = document.createElement('div'); opt.className='option'; opt.tabIndex=0; opt.dataset.q=idx; opt.dataset.i=i; opt.innerText=o;
+          opt.addEventListener('click',()=>{ selectOption(idx,i); });
+          opt.addEventListener('keydown',ev=>{ if(ev.key==='Enter') selectOption(idx,i); });
+          opts.appendChild(opt);
+        });
+        div.appendChild(opts);
+        const fb = document.createElement('div'); fb.className='feedback'; fb.id=`feedback-${idx}`;
+        div.appendChild(fb);
+        area.appendChild(div);
+      });
+    }
+
+    const answers = Array(quizData.length).fill(null);
+    function selectOption(q,i){answers[q]=i; const opts=document.querySelectorAll(`.option[data-q='${q}']`); opts.forEach(o=>o.classList.remove('selected')); document.querySelector(`.option[data-q='${q}'][data-i='${i}']`).classList.add('selected');}
+
+    document.getElementById('submitQuiz').addEventListener('click',()=>{
+      let score=0; quizData.forEach((it,idx)=>{
+        const fb = document.getElementById(`feedback-${idx}`);
+        const ans = answers[idx];
+        if(ans===null){ fb.innerText = 'No answer selected.'; fb.style.color='var(--muted)'; return; }
+        if(ans===it.correct){ score++; fb.innerText = 'Correct. ' + it.explain; fb.style.color='#7dd3fc'; }
+        else{ fb.innerText = 'Incorrect. ' + it.explain; fb.style.color='#fca5a5'; }
+      });
+      document.getElementById('quizResult').innerText = `Score: ${score} / ${quizData.length}`;
+    });
+
+    document.getElementById('resetQuiz').addEventListener('click',()=>{ buildQuiz(); for(let i=0;i<answers.length;i++) answers[i]=null; document.getElementById('quizResult').innerText=''; });
+
+    buildQuiz();
+
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const blob = new Blob([document.documentElement.outerHTML],{type:'text/html'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='phishing-awareness-module.html'; a.click(); URL.revokeObjectURL(url);
+    });
+
+    // small accessibility: focus first nav
+    document.querySelector('nav .btn').focus();
+  </script>
+</body>
+</html>
